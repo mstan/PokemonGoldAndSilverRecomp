@@ -1,5 +1,12 @@
 cmake_minimum_required(VERSION 3.24)
 project(PokemonGoldAndSilverRecomp LANGUAGES C CXX)
+# Qualified Gen2 defaults; explicit developer cache selections remain honored.
+set(GBCLLR_AUDIO_SERVICE OPERATION_DMG CACHE STRING "Gold/Silver audio service")
+set(GBCLLR_DISPLAY_SERVICE ORDINARY CACHE STRING "Gold/Silver picture service")
+set(GBCLLR_NATIVE_WAIT OFF CACHE BOOL "Gold/Silver wait profile")
+set(GBCLLR_TIMER_SERVICE LLE CACHE STRING "Gold/Silver timer service")
+set(GBCLLR_CABLE_ACTIVE_HORIZONS OFF CACHE BOOL "Gold/Silver active serial profile")
+set(GBCLLR_CABLE_BYTE_OPERATIONS OFF CACHE BOOL "Gold/Silver exchange profile")
 set(GBCLLR_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/gbcllr" CACHE PATH "Pinned gbcllr source checkout")
 if(NOT EXISTS "${GBCLLR_ROOT}/cmake/GBCLLRGame.cmake")
   message(FATAL_ERROR "Set GBCLLR_ROOT to the engine checkout recorded in games.json")
