@@ -8,6 +8,8 @@ Enhancements use gbcllr native mod packages, hooks and host services. The origin
 
 ## Screenshots
 
+These screenshots and earlier delivered-preview notes refer to historical builds.
+
 ### Viewport sizes
 
 #### Gold
@@ -30,22 +32,18 @@ Use the current game archive from the project’s release channel when available
 
 ## Build from source
 
-Requires CMake 3.24+, Ninja, Python 3.11+, GCC or Clang with GNU C extensions, SDL2 and OpenGL. Windows uses MinGW-w64 GCC/Clang; MSVC C is unsupported.
-
-1. Initialize the pinned engine and its dependencies with `git submodule update --init --recursive`. The engine submodule and `games.json` record the same revision. An external checkout may still be supplied as `GBCLLR_ROOT`.
-2. Supply an original cartridge matching the SHA256 below. The native HLE build initializes the hardware directly and requires no boot ROM.
-3. Build into a separate directory for each variant, then open the generated `Play.cmd` (Windows) or `Play.sh` (Linux) beside `gbcllr-run`. These launch the shared graphical UI.
+Requires the engine's documented CMake, Ninja, Python, compiler and SDL dependencies. Initialize the pinned engine with `git submodule update --init --recursive`, then use its shared title builder and packager:
 
 ```sh
-cmake -S . -B build-gold -G Ninja -DCMAKE_BUILD_TYPE=Release \
-  -DGBCLLR_ROOT="/path/to/gbcllr" \
-  -DGAME=gold -DGBCLLR_ROM="/path/to/owned/game.gbc"
-cmake --build build-gold --parallel 1
+python gbcllr/tools/package_game.py --manifest games.json \
+  --rom "gold=/path/to/owned/gold.gbc" \
+  --rom "silver=/path/to/owned/silver.gbc" \
+  --build-dir build --review --jobs 3 --output preview
 ```
 
-For Silver, use `-DGAME=silver`, its matching cartridge, and a separate `build-silver` directory. Gold and Silver each receive their own launcher cover.
+This produces one quick HLE app supporting both original cartridges. Select the cartridge you own in its launcher and choose Play; the app remembers it and uses the matching cover. No boot ROM is required. Startup, Mods, controls, generation and packaging come from the engine; this repository contains the title data and artwork.
 
-The source defaults include the engine’s experimental linked-play UI. Additional compatible cartridge compilation uses `GBCLLR_ADDITIONAL_ROMS`; see the engine README for exact catalogue and peer-compatibility requirements. This does not imply general link-play qualification.
+Fresh profiles use Widescreen with Fit to screen. Existing aspect, mod and control choices and native saves stay in their per-cartridge profiles. Linked play uses the existing shared engine path; general connected-play qualification remains separate.
 
 | Variant | Model | Original cartridge SHA256 |
 | --- | --- | --- |
