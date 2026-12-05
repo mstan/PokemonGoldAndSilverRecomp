@@ -2,7 +2,7 @@
 
 <img src="assets/boxart/gold.png" alt="Pokémon Gold boxart" width="200"> <img src="assets/boxart/silver.png" alt="Pokémon Silver boxart" width="200">
 
-Initial **Windows and Linux preview builds powered by gbcllr**, with adaptive overworld presentation, native Game Boy Color graphics and the shared **GB/GBC recomp-ui**. The launcher provides boxart, input and audio settings; `Esc` opens settings and Mods during play. Adaptive **Fit to screen** is enabled for fresh profiles, while saved player choices are preserved. Battles and menus retain their original presentation.
+Built on the shared **gbcllr** engine, with adaptive overworld presentation, native Game Boy Color graphics and the shared **GB/GBC recomp-ui**. The launcher provides boxart, input and audio settings; `Esc` opens settings and Mods during play. Adaptive **Fit to screen** is enabled for fresh profiles, while saved player choices are preserved. Battles and menus retain their original presentation.
 
 Enhancements use gbcllr native mod packages, hooks and host services. The original cartridge is read-only and is never patched or rebuilt. This source repository starts directly on gbcllr; it has no earlier fork implementation or `legacy` branch.
 
@@ -26,9 +26,9 @@ These screenshots and earlier delivered-preview notes refer to historical builds
 
 ## Builds and current scope
 
-Initial preview validation is complete for the delivered Windows/Linux builds. Comprehensive game-content, connected-play and sustained performance qualification remain ongoing. The source pin records the engine used by this consumer; broader qualification remains separate.
+Earlier preview builds and their validation notes are historical; the current source has been built and checked on Windows only. Comprehensive game-content, connected-play and sustained performance qualification remain ongoing. The source pin records the engine used by this consumer; broader qualification remains separate.
 
-Use the current game archive from the project’s release channel when available. Preserve your profile when updating. ROMs, boot ROMs, generated cartridge code, compiled binaries and player saves are not included in this repository.
+No release has been published from this repository yet. Preserve your profile when updating. ROMs, boot ROMs, generated cartridge code, compiled binaries and player saves are not included in this repository.
 
 ## Build from source
 
