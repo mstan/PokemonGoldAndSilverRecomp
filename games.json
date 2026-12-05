@@ -1,21 +1,25 @@
 {
   "format": 2,
   "id": "pokemon-gold-silver",
-  "name": "Pokémon Gold and Silver",
-  "engine_revision": "56777cd35eb99b04a07dbfc402f39172767c94fa",
+  "name": "Pok\u00e9mon Gold and Silver",
+  "engine_revision": "1fec38289667fa376edfd10c791f283f3008f64d",
   "default": "gold",
   "games": {
     "gold": {
-      "title": "Pokémon Gold",
+      "title": "Pok\u00e9mon Gold",
       "model": "cgb",
       "sha256": "fb0016d27b1e5374e1ec9fcad60e6628d8646103b5313ca683417f52b97e7e4e",
-      "boxart": "assets/boxart/gold.tga"
+      "boxart": "assets/boxart/gold.tga",
+      "mod": "builtin:gold-adaptive",
+      "mod_author": "gbcllr contributors"
     },
     "silver": {
-      "title": "Pokémon Silver",
+      "title": "Pok\u00e9mon Silver",
       "model": "cgb",
       "sha256": "72b190859a59623cbef6c49d601f8de52c1d2331b4f08a8d2acc17274fc19a8c",
-      "boxart": "assets/boxart/silver.tga"
+      "boxart": "assets/boxart/silver.tga",
+      "mod": "builtin:silver-adaptive",
+      "mod_author": "gbcllr contributors"
     }
   }
 }
