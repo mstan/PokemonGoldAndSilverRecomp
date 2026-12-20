@@ -1,53 +1,80 @@
-# Pokémon Gold and Silver
+# Pokémon Gold and Silver Recompiled
 
-<img src="assets/boxart/gold.png" alt="Pokémon Gold boxart" width="200"> <img src="assets/boxart/silver.png" alt="Pokémon Silver boxart" width="200">
+> [!WARNING]
+> **Early preview — playtesters wanted**
+>
+> This game boots and appears to run well, but hasn’t been fully tested from start to finish.
+>
+> Build from source or [join RAID](https://discord.gg/Ad9BwSzctP) to request a playtest build.
 
-Built on the shared **gbcllr** engine, with adaptive overworld presentation, native Game Boy Color graphics and the shared **GB/GBC recomp-ui**. The launcher provides boxart, input and audio settings; `Esc` opens settings and Mods during play. Adaptive **Fit to screen** is enabled for fresh profiles, while saved player choices are preserved. Battles and menus retain their original presentation.
+Choose Gold or Silver from a single PC build and keep a separate adventure in each version. Widen the window to see farther along a route or turn it upright to see more of the path ahead.
 
-Enhancements use gbcllr native mod packages, hooks and host services. The original cartridge is read-only and is never patched or rebuilt. This source repository starts directly on gbcllr; it has no earlier fork implementation or `legacy` branch.
+| Gold at cartridge proportions | Gold in landscape | Gold in portrait |
+|:---:|:---:|:---:|
+| ![Gold at cartridge proportions](docs/screenshots/gold-normal.png) | ![Gold in landscape](docs/screenshots/gold-landscape.png) | ![Gold in portrait](docs/screenshots/gold-portrait.png) |
 
-## Screenshots
+| Silver at cartridge proportions | Silver in landscape | Silver in portrait |
+|:---:|:---:|:---:|
+| ![Silver at cartridge proportions](docs/screenshots/silver-normal.png) | ![Silver in landscape](docs/screenshots/silver-landscape.png) | ![Silver in portrait](docs/screenshots/silver-portrait.png) |
 
-These screenshots and earlier delivered-preview notes refer to historical builds.
+## Features
 
-### Viewport sizes
+| Available | Feature | What it adds |
+|:---:|---|---|
+| ☑ | **Adaptive overworld** | Fit to screen expands the visible map in landscape and portrait windows. |
+| ☑ | **Original battles** | Battles and menus keep their original framing. |
+| ☑ | **Cartridge profiles** | Keep your progress, controls and display choices with each game. |
 
-#### Gold
+## Getting started
 
-| Original | Landscape | Portrait |
-| --- | --- | --- |
-| ![Gold — Original](docs/screenshots/gold-normal.png) | ![Gold — Landscape](docs/screenshots/gold-landscape.png) | ![Gold — Portrait](docs/screenshots/gold-portrait.png) |
+Build from source with both cartridge images. Use Git, Python 3.11 or later, CMake 3.24+, Ninja, MinGW-w64 GCC, SDL2 and OpenGL development files on Windows. Keep the recursive checkout clean and on the default branch. Put your cartridge files outside the checkout.
 
-#### Silver
-
-| Original | Landscape | Portrait |
-| --- | --- | --- |
-| ![Silver — Original](docs/screenshots/silver-normal.png) | ![Silver — Landscape](docs/screenshots/silver-landscape.png) | ![Silver — Portrait](docs/screenshots/silver-portrait.png) |
-
-## Builds and current scope
-
-Earlier preview builds and their validation notes are historical; the current source has been built and checked on Windows only. Comprehensive game-content, connected-play and sustained performance qualification remain ongoing. The source pin records the engine used by this consumer; broader qualification remains separate.
-
-No release has been published from this repository yet. Preserve your profile when updating. ROMs, boot ROMs, generated cartridge code, compiled binaries and player saves are not included in this repository.
-
-## Build from source
-
-Requires the engine's documented CMake, Ninja, Python, compiler and SDL dependencies. Initialize the pinned engine with `git submodule update --init --recursive`, then use its shared title builder and packager:
+Clone with submodules, then replace the example paths with your own.
 
 ```sh
-python gbcllr/tools/package_game.py --manifest games.json \
-  --rom "gold=/path/to/owned/gold.gbc" \
-  --rom "silver=/path/to/owned/silver.gbc" \
-  --build-dir build --review --jobs 3 --output preview
+git clone --recurse-submodules https://github.com/mstan/PokemonGoldAndSilverRecomp.git
+cd PokemonGoldAndSilverRecomp
+python gbcllr/tools/title.py --manifest games.json --rom "gold=../gold.gbc" --rom "silver=../silver.gbc" --build-dir ../build-gold --quality optimized --jobs 8
 ```
 
-This produces one quick HLE app supporting both original cartridges. Select the cartridge you own in its launcher and choose Play; the app remembers it and uses the matching cover. No boot ROM is required. Startup, Mods, controls, generation and packaging come from the engine; this repository contains the title data and artwork.
+Open **gbcllr-run.exe** in the build folder, select your cartridge and choose **Play**. No boot ROM is required.
 
-Fresh profiles use Widescreen with Fit to screen. Existing aspect, mod and control choices and native saves stay in their per-cartridge profiles. Linked play uses the existing shared engine path; general connected-play qualification remains separate.
+### Which ROM?
 
-| Variant | Model | Original cartridge SHA256 |
-| --- | --- | --- |
-| `gold` | CGB | `fb0016d27b1e5374e1ec9fcad60e6628d8646103b5313ca683417f52b97e7e4e` |
-| `silver` | CGB | `72b190859a59623cbef6c49d601f8de52c1d2331b4f08a8d2acc17274fc19a8c` |
+Use the original Gold and Silver cartridges for the combined build. Select either one to play. Compare your file with the SHA-256 in [games.json](games.json) or the table in Build details and references.
 
-Native saves and settings use gbcllr’s per-cartridge user profile. Save states are specific to a build. Artwork attribution is in [assets/boxart/README.md](assets/boxart/README.md).
+## Controls
+
+Move with the arrow keys. **Z / X** act as A / B and **Enter / Right Shift** as Start / Select. **Esc** opens settings and Mods. Hold **Tab** for double speed. You can rebind controls in the launcher.
+
+## Reporting problems
+
+[Open an issue](https://github.com/mstan/PokemonGoldAndSilverRecomp/issues) with the commit you built, operating system, active mods and steps to reproduce the problem. Include where you were in the game, what you expected and what happened. Please leave game images and firmware out of attachments.
+
+<details>
+<summary>Build details and references</summary>
+
+| Cartridge | SHA-256 |
+|---|---|
+| Pokémon Gold | `fb0016d27b1e5374e1ec9fcad60e6628d8646103b5313ca683417f52b97e7e4e` |
+| Pokémon Silver | `72b190859a59623cbef6c49d601f8de52c1d2331b4f08a8d2acc17274fc19a8c` |
+
+Keep native saves in your cartridge profile. Save states are specific to the build that made them.
+
+See the [cover art credits](assets/boxart/README.md).
+
+</details>
+
+## License
+
+The [gbcllr engine](https://github.com/mstan/gbcllr) has its own license. Third-party components retain their own licenses. Game images and game data belong to their respective rights holders and are excluded from the source distribution.
+
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
